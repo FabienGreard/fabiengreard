@@ -6,6 +6,20 @@ import { work } from './work-profile.mjs';
 
 const read = file => readFileSync('dist/' + file, 'utf8');
 
+test('social cards use the full-size PNG and the surprise loads only on demand', () => {
+  const page = read('index.html');
+  const png = readFileSync('dist/og.png');
+  assert.equal(png.toString('ascii', 1, 4), 'PNG');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  for (const tag of ['og:image', 'twitter:image']) {
+    assert.ok(page.includes(`"${tag}" content="${work.website}og.png"`));
+  }
+  assert.doesNotMatch(page, /<video[^>]*\bsrc=|<source\b|youtube\.com/i);
+  for (const file of ['work-with-me.json', 'llms.txt', 'sitemap.xml']) {
+    assert.doesNotMatch(read(file), /rickroll|git roll/i);
+  }
+});
+
 test('HTML, structured data and plain text agree with the work profile', () => {
   const page = read('index.html');
   const person = JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1]).mainEntity;

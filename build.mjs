@@ -7,6 +7,8 @@ const { rate, contact, services, previousCompanies } = work;
 const companyList = new Intl.ListFormat('en-GB');
 const dayRate = 'US$' + rate.amount.toLocaleString('en-US') + ' per ' + rate.unit;
 const title = name + ' | Product Engineer & Hands-on CTO';
+const card = home + 'og.png';
+const cardAlt = name + ' — Product engineer & hands-on CTO, with a wizard beside his name';
 const summary = `I help founders build products, AI agents and automated workflows as a hands-on CTO or full-stack engineer. ${dayRate}. Based in France.`;
 
 const intro = [
@@ -84,9 +86,14 @@ const page = `<!doctype html>
     <meta property="og:title" content="${html(title)}">
     <meta property="og:description" content="${html(summary)}">
     <meta property="og:url" content="${home}">
-    <meta property="og:image" content="${home}favicon/android-chrome-512x512.png">
-    <meta property="og:image:alt" content="Fabien’s wizard icon">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="${card}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${html(cardAlt)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="${card}">
+    <meta name="twitter:image:alt" content="${html(cardAlt)}">
     <meta name="twitter:creator" content="${handle}">
     <link rel="describedby" type="application/json" href="/work-with-me.json">
     <link rel="canonical" href="${home}">
@@ -96,13 +103,13 @@ const page = `<!doctype html>
     <link rel="manifest" href="/favicon/site.webmanifest">
     <link rel="stylesheet" href="/style.css">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain text">
-    <script defer src="/console.js"></script>
+    <script type="module" src="/console.js"></script>
     <script type="application/ld+json">${JSON.stringify(profile).replaceAll('<', '\\u003c')}</script>
   </head>
   <body>
     <main>
       <header>
-        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" rel="nofollow noreferrer" aria-label="A little Easter egg on YouTube" title="git roll">#</a>
+        <a href="https://litev4.github.io/rickroll/rickroll.mp4" rel="nofollow noreferrer" aria-label="Play a surprise video" title="git roll">#</a>
         <h1>${html(name)}</h1>
       </header>
 ${intro.map(text => `      <p>${html(text)}</p>`).join('\n')}
@@ -131,6 +138,24 @@ ${items.map(([label, url, summary]) =>
       <a href="/llms.txt">llms.txt</a>
       <a href="/.well-known/agent-skills/index.json">skills index</a>
     </footer>
+    <dialog aria-label="Secret terminal" data-nosnippet>
+      <form method="dialog" class="bar">
+        <span>fabien@home ~/1987</span>
+        <button autofocus>[close]</button>
+      </form>
+      <div class="screen">
+        <video playsinline controls crossorigin="anonymous" aria-label="Rick Astley — Never Gonna Give You Up"></video>
+        <pre aria-hidden="true" hidden></pre>
+      </div>
+      <p class="offline" hidden>Video unavailable. <a rel="nofollow noreferrer">Open the MP4</a>.</p>
+      <output aria-live="polite"></output>
+      <div class="commands"></div>
+      <form class="prompt">
+        <label for="command">$</label>
+        <input id="command" aria-label="Terminal command" placeholder="type a command" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button>run</button>
+      </form>
+    </dialog>
   </body>
 </html>
 `;

@@ -65,7 +65,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-a:focus-visible {
+a:focus-visible, button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -127,6 +127,102 @@ dd {
 code {
   font: inherit;
   user-select: all;
+}
+
+dialog {
+  width: min(94vw, 44rem);
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid #444;
+  color: #eee;
+  background: #141414;
+  color-scheme: dark;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+dialog form, .commands {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding: 0 1.5ch;
+  color: #97edbc;
+}
+
+.bar {
+  justify-content: space-between;
+}
+
+dialog button, dialog input {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  min-height: 44px;
+}
+
+dialog button {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+dialog button:hover, dialog a {
+  color: white;
+}
+
+.screen {
+  position: relative;
+  container-type: inline-size;
+  background: black;
+}
+
+dialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 50dvh;
+}
+
+dialog pre {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #97edbc;
+  background: #090b09;
+  text-align: center;
+  font: min(1.53cqw, 1.36dvh)/min(1.75cqw, 1.56dvh) monospace;
+}
+
+dialog output, .offline {
+  display: block;
+  margin: 1ch 1.5ch 0;
+  white-space: pre-wrap;
+}
+
+.offline[hidden] {
+  display: none;
+}
+
+.commands {
+  flex-wrap: wrap;
+  gap: 0 2ch;
+  font-size: 0.875rem;
+}
+
+.prompt {
+  border-top: 1px solid #343434;
+}
+
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  color: white;
 }
 
 @media (max-width: 42rem) {
