@@ -23,7 +23,6 @@ const projects = [
 const github = 'https://github.com/FabienGreard/';
 const otherProjects = [
   ['X Hero Siege', github + 'x-hero-siege', 'A co-op action RPG in the browser'],
-  ['AstroChart', 'https://astrochart-red.vercel.app/', 'A birth chart calculator'],
   ['markdown-it-rn', github + 'markdown-it-rn', 'Markdown rendering for React Native'],
   ['Game of Life', 'https://game-of-life-rouge.vercel.app/', 'Conway’s Game of Life on a 30×30 grid'],
   ['Kirby', github + 'kirby-boilerplate', 'A React starter with tests and CI'],
@@ -34,7 +33,6 @@ const otherProjects = [
   ['cnys', github + 'cnys', 'Sync files over SSH as they change'],
   ['RWC', github + 'RWC', 'A JavaScript compiler built with Babel'],
   ['DetectCocaPy', github + 'DetectCocaPy', 'A Raspberry Pi robot with computer vision'],
-  ['Esports Moments', github + 'esports-moments', 'A collection of esports highlights'],
 ];
 
 const skills = [
