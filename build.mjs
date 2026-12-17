@@ -84,7 +84,10 @@ const page = `<!doctype html>
     <title>${html(name)}</title>
     <meta name="description" content="${html(intro[0])} My projects and the agent skills I use most.">
     <link rel="canonical" href="${home}">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
     <link rel="stylesheet" href="/style.css">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain text">
     <script type="application/ld+json">${JSON.stringify(profile).replaceAll('<', '\\u003c')}</script>
@@ -148,6 +151,7 @@ ${[home, ...index.skills.map(skill => new URL(skill.url, home))].map(
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
+cpSync('public/favicon/favicon.ico', 'dist/favicon.ico');
 writeFileSync('dist/index.html', page);
 writeFileSync('dist/sitemap.xml', sitemap);
 writeFileSync('dist/llms.txt', markdown + '\n');
