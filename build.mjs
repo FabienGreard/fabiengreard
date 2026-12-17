@@ -1,31 +1,16 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
-const home = 'https://fabiengreard.com/';
-const name = 'Fabien Gréard';
-const handle = '@FabienGreard';
-const x = `https://x.com/${handle.slice(1)}`;
+import { home, name, handle, x, work, projects, otherProjects } from './work-profile.mjs';
+
+const { rate, contact, services } = work;
+const dayRate = 'US$' + rate.amount.toLocaleString('en-US') + ' per ' + rate.unit;
+const title = name + ' | Product Engineer & Hands-on CTO';
+const summary = `I help founders build products, AI agents and automated workflows as a hands-on CTO or full-stack engineer. ${dayRate}. Based in France.`;
 
 const intro = [
-  'I’m a software engineer and founder. I write code with Codex and Claude.',
-  'I’ve worked at Omi, Cajoo (later Flink), SeLoger and Orange. I also co-founded Roooffer and mentored web developers at OpenClassrooms.',
+  'I’m a software engineer and founder. I code with Codex and Claude.',
   'I think AI is the only way we have left to get our time back and focus on what matters most. For me, that’s human connection.',
-];
-
-const projects = [
-  ['Foule', 'https://foule.me/en', 'A bio page for sales and bookings'],
-  ['TouchGrassBar', 'https://touchgrassbar.com/', 'Codex and Claude limits on macOS'],
-];
-
-const github = 'https://github.com/FabienGreard/';
-const otherProjects = [
-  ['Samedi', 'https://getsamedi.com/', 'Matches receipts to bank payments'],
-  ['Baton', 'https://github.com/FabienGreard/baton', 'Tools for coordinating Codex agents'],
-  ['SyncFit AI', 'https://apps.apple.com/app/syncfit-ai/id6751171805', 'Workout log and AI coach for iOS'],
-  ['fakeStoreJs', github + 'fakeStoreJs', 'Mock data stores for JavaScript'],
-  ['cnys', github + 'cnys', 'Sync files over SSH as they change'],
-  ['RWC', github + 'RWC', 'A JavaScript compiler built with Babel'],
-  ['markdown-it-rn', github + 'markdown-it-rn', 'Markdown rendering for React Native'],
 ];
 
 const skills = [
@@ -52,12 +37,29 @@ const profile = {
     alternateName: handle,
     jobTitle: 'Software engineer',
     url: home,
-    sameAs: [x],
+    sameAs: [x, contact.linkedin],
+    email: contact.email,
+    knowsLanguage: work.languages,
+    knowsAbout: [...work.expertise, ...work.technologies],
+    makesOffer: {
+      '@type': 'Offer',
+      url: home + '#work-with-me',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Product engineering, CTO services and AI development',
+        description: services.join(' '),
+        provider: { '@id': home + '#me' },
+      },
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: rate.amount, priceCurrency: rate.currency, unitCode: 'DAY', unitText: rate.unit,
+      },
+    },
     description: intro.join(' '),
   },
-  mentions: [...projects, ...otherProjects].map(([name, url, description]) => ({
+  mentions: work.projects.map(project => ({
     '@type': 'CreativeWork',
-    name, url, description,
+    ...project,
     creator: { '@id': home + '#me' },
   })),
 };
@@ -72,8 +74,17 @@ const page = `<!doctype html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${html(name)}</title>
-    <meta name="description" content="${html(intro[0])} My projects and the agent skills I use most.">
+    <title>${html(title)}</title>
+    <meta name="description" content="${html(summary)}">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="${html(title)}">
+    <meta property="og:description" content="${html(summary)}">
+    <meta property="og:url" content="${home}">
+    <meta property="og:image" content="${home}favicon/android-chrome-512x512.png">
+    <meta property="og:image:alt" content="Fabien’s wizard icon">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:creator" content="${handle}">
+    <link rel="describedby" type="application/json" href="/work-with-me.json">
     <link rel="canonical" href="${home}">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
@@ -87,7 +98,18 @@ const page = `<!doctype html>
     <main>
       <h1><span aria-hidden="true"># </span>${html(name)}</h1>
 ${intro.map(text => `      <p>${html(text)}</p>`).join('\n')}
-      <a href="${x}" rel="me">${handle} on X</a>
+      <section aria-labelledby="work-with-me">
+        <h2 id="work-with-me"><span aria-hidden="true">## </span>Work with me</h2>
+${services.map(text => `        <p>${html(text)}</p>`).join('\n')}
+        <dl>
+          <dt>Rate</dt><dd>${dayRate}</dd>
+          <dt>Based in</dt><dd>${work.location} · ${work.languages.join(' / ')}</dd>
+          <dt>Stack</dt><dd>${work.technologies.join(', ')}</dd>
+          <dt>Contact</dt><dd><a href="mailto:${contact.email}">${contact.email}</a> <span class="separator">·</span> <a href="${contact.linkedin}" rel="me">LinkedIn</a> <span class="separator">·</span> <a href="${x}" rel="me">${handle} on X</a></dd>
+          <dt>GET</dt><dd><a href="/work-with-me.json">/work-with-me.json</a></dd>
+          <dt>MCP</dt><dd><code>${work.mcp.url}</code></dd>
+        </dl>
+      </section>
 ${sections.map(([title, items]) => `
       <h2><span aria-hidden="true">## </span>${html(title)}</h2>
       <ul>
@@ -108,7 +130,17 @@ const markdown = [
   `# ${name}`,
   `> ${intro[0]}`,
   ...intro.slice(1),
-  `[Website](${home}) · [${handle} on X](${x})`,
+  '## Work with me',
+  ...services,
+  `${dayRate}. Based in ${work.location}. Languages include ${work.languages.join(' and ')}. I use ${work.technologies.join(', ')}.`,
+  work.inquiry,
+  [
+    `- [Email ${contact.email}](mailto:${contact.email})`,
+    `- [LinkedIn](${contact.linkedin})`,
+    `- [${handle} on X](${x})`,
+    `- [Work profile](${work.profile}) — services, day rate, projects and contact details`,
+    `- [MCP endpoint](${work.mcp.url}) — Streamable HTTP, read-only tool ${work.mcp.tool}`,
+  ].join('\n'),
   ...sections.flatMap(([title, items]) => [
     `## ${title}`,
     items.map(([label, url, summary]) =>
@@ -144,6 +176,7 @@ rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
 cpSync('public/favicon/favicon.ico', 'dist/favicon.ico');
 writeFileSync('dist/index.html', page);
+writeFileSync('dist/work-with-me.json', JSON.stringify(work, null, 2) + '\n');
 writeFileSync('dist/sitemap.xml', sitemap);
 writeFileSync('dist/llms.txt', markdown + '\n');
 mkdirSync('dist/.well-known/agent-skills', { recursive: true });

@@ -1,0 +1,46 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import app from './api/mcp.js';
+import { work } from './work-profile.mjs';
+
+const read = file => readFileSync('dist/' + file, 'utf8');
+
+test('HTML, structured data and plain text agree with the work profile', () => {
+  const page = read('index.html');
+  const person = JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1]).mainEntity;
+  assert.deepEqual(JSON.parse(read('work-with-me.json')), work);
+  assert.equal(person.email, work.contact.email);
+  const price = person.makesOffer.priceSpecification;
+  assert.equal(price.price, work.rate.amount);
+  assert.equal(price.priceCurrency, work.rate.currency);
+  assert.equal(price.unitText, work.rate.unit);
+  for (const body of [page, read('llms.txt')]) {
+    for (const value of [...Object.values(work.contact), ...work.services, work.mcp.url]) {
+      assert.ok(body.includes(value), value);
+    }
+  }
+});
+
+async function rpc(method, params = {}) {
+  const response = await app.fetch(new Request(work.mcp.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+  }));
+  assert.equal(response.status, 200);
+  const body = await response.text();
+  const message = JSON.parse(body.match(/^data: (.*)$/m)?.[1] ?? body);
+  assert.equal(message.error, undefined);
+  return message.result;
+}
+
+test('the only MCP tool is read-only and matches the resource', async () => {
+  const { tools } = await rpc('tools/list');
+  assert.deepEqual(tools.map(tool => tool.name), [work.mcp.tool]);
+  assert.equal(tools[0].annotations.readOnlyHint, true);
+  const result = await rpc('tools/call', { name: work.mcp.tool, arguments: {} });
+  assert.deepEqual(result.structuredContent, work);
+  const { contents } = await rpc('resources/read', { uri: work.profile });
+  assert.deepEqual(JSON.parse(contents[0].text), work);
+});

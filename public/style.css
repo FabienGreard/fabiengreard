@@ -92,3 +92,50 @@ footer {
     display: block;
   }
 }
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25em 2ch;
+}
+
+dt {
+  color: var(--comment);
+}
+
+dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+code {
+  font: inherit;
+  user-select: all;
+}
+
+@media (max-width: 34rem) {
+  dl {
+    column-gap: 1ch;
+  }
+
+  dd a {
+    display: block;
+    width: fit-content;
+  }
+
+  dd .separator {
+    display: none;
+  }
+}
+
+@media (max-width: 23rem) {
+  dl {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  dd {
+    margin-bottom: 0.5em;
+  }
+}

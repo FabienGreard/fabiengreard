@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
+      - run: npm ci --ignore-scripts
       - run: npm run build
+      - run: npm test
       - run: npx --yes @lhci/cli@0.17.0 autorun
