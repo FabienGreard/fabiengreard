@@ -76,6 +76,8 @@ const page = `<!doctype html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="8tVkc6XwXQHFkE3Zh8DMuud091oLAJh5vahu7YrghVQ">
+    <meta name="msvalidate.01" content="C7C8733C65D9A164ED57C2D69DAF89B4">
     <title>${html(title)}</title>
     <meta name="description" content="${html(summary)}">
     <meta property="og:type" content="profile">
