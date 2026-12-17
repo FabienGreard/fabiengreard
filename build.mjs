@@ -3,7 +3,8 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 
 import { home, name, handle, x, work, projects, otherProjects } from './work-profile.mjs';
 
-const { rate, contact, services } = work;
+const { rate, contact, services, previousCompanies } = work;
+const companyList = new Intl.ListFormat('en-GB');
 const dayRate = 'US$' + rate.amount.toLocaleString('en-US') + ' per ' + rate.unit;
 const title = name + ' | Product Engineer & Hands-on CTO';
 const summary = `I help founders build products, AI agents and automated workflows as a hands-on CTO or full-stack engineer. ${dayRate}. Based in France.`;
@@ -40,6 +41,7 @@ const profile = {
     sameAs: [x, contact.linkedin],
     email: contact.email,
     knowsLanguage: work.languages,
+    alumniOf: previousCompanies.map(company => ({ '@type': 'Organization', ...company })),
     knowsAbout: [...work.expertise, work.preferredStack],
     makesOffer: {
       '@type': 'Offer',
@@ -98,6 +100,7 @@ const page = `<!doctype html>
     <main>
       <h1><span aria-hidden="true"># </span>${html(name)}</h1>
 ${intro.map(text => `      <p>${html(text)}</p>`).join('\n')}
+      <p>Previously at ${companyList.format(previousCompanies.map(({ name, url }) => `<a href="${html(url)}">${html(name)}</a>`))}.</p>
       <section aria-labelledby="work-with-me">
         <h2 id="work-with-me"><span aria-hidden="true">## </span>Work with me</h2>
 ${services.map(text => `        <p>${html(text)}</p>`).join('\n')}
@@ -130,6 +133,7 @@ const markdown = [
   `# ${name}`,
   `> ${intro[0]}`,
   ...intro.slice(1),
+  `Previously at ${companyList.format(previousCompanies.map(({ name, url }) => `[${name}](${url})`))}.`,
   '## Work with me',
   ...services,
   `${dayRate}. Based in ${work.location}. Languages include ${work.languages.join(' and ')}. My preferred stack is ${work.preferredStack}.`,

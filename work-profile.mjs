@@ -29,6 +29,12 @@ export const work = {
   ],
   expertise: ['Product engineering', 'Product taste', 'UX design', 'Full-stack development', 'AI agents', 'Workflow automation', 'Retrieval-augmented generation', 'Agent evaluation', 'Engineering leadership'],
   preferredStack: 'TypeScript',
+  previousCompanies: [
+    { name: 'Omi', url: 'https://www.omi.so/' },
+    { name: 'Cajoo (Flink)', url: 'https://www.goflink.com/' },
+    { name: 'SeLoger', url: 'https://www.seloger.com/' },
+    { name: 'Orange', url: 'https://www.orange.com/en' },
+  ],
   rate: { amount: 1000, currency: 'USD', unit: 'day' },
   location: 'France',
   timeZone: 'Europe/Paris',

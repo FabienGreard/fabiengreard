@@ -11,6 +11,11 @@ test('HTML, structured data and plain text agree with the work profile', () => {
   const person = JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1]).mainEntity;
   assert.deepEqual(JSON.parse(read('work-with-me.json')), work);
   assert.equal(person.email, work.contact.email);
+  assert.deepEqual(person.alumniOf, work.previousCompanies.map(company => ({ '@type': 'Organization', ...company })));
+  for (const { name, url } of work.previousCompanies) {
+    assert.ok(page.includes(`<a href="${url}">${name}</a>`));
+    assert.ok(read('llms.txt').includes(`[${name}](${url})`));
+  }
   const price = person.makesOffer.priceSpecification;
   assert.equal(price.price, work.rate.amount);
   assert.equal(price.priceCurrency, work.rate.currency);
