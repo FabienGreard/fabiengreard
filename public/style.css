@@ -31,7 +31,22 @@ h2, footer {
   margin-top: 2em;
 }
 
-h1 span, h2 span {
+header {
+  display: flex;
+  align-items: baseline;
+}
+
+header a {
+  margin-left: -1ch;
+  padding-inline: 1ch;
+  text-decoration: none;
+}
+
+header a:hover, header a:focus-visible {
+  text-decoration: underline;
+}
+
+header a, h2 span {
   color: var(--comment);
   font-weight: normal;
 }

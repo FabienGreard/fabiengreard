@@ -96,11 +96,15 @@ const page = `<!doctype html>
     <link rel="manifest" href="/favicon/site.webmanifest">
     <link rel="stylesheet" href="/style.css">
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain text">
+    <script defer src="/console.js"></script>
     <script type="application/ld+json">${JSON.stringify(profile).replaceAll('<', '\\u003c')}</script>
   </head>
   <body>
     <main>
-      <h1><span aria-hidden="true"># </span>${html(name)}</h1>
+      <header>
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" rel="nofollow noreferrer" aria-label="A little Easter egg on YouTube" title="git roll">#</a>
+        <h1>${html(name)}</h1>
+      </header>
 ${intro.map(text => `      <p>${html(text)}</p>`).join('\n')}
       <p>Previously at ${companyList.format(previousCompanies.map(({ name, url }) => `<a href="${html(url)}">${html(name)}</a>`))}.</p>
       <section aria-labelledby="work-with-me">
