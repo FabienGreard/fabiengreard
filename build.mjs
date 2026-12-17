@@ -8,6 +8,7 @@ const companyList = new Intl.ListFormat('en-GB');
 const dayRate = 'US$' + rate.amount.toLocaleString('en-US') + ' per ' + rate.unit;
 const title = name + ' | Product Engineer & Hands-on CTO';
 const card = home + 'og.png';
+const video = 'https://litev4.github.io/rickroll/rickroll.mp4';
 const cardAlt = name + ' — Product engineer & hands-on CTO, with a wizard beside his name';
 const summary = `I help founders build products, AI agents and automated workflows as a hands-on CTO or full-stack engineer. ${dayRate}. Based in France.`;
 
@@ -109,7 +110,7 @@ const page = `<!doctype html>
   <body>
     <main>
       <header>
-        <a href="https://litev4.github.io/rickroll/rickroll.mp4" rel="nofollow noreferrer" aria-label="Play a surprise video" title="git roll">#</a>
+        <a href="${video}" rel="nofollow noreferrer" aria-label="Play a surprise video" title="git roll">#</a>
         <h1>${html(name)}</h1>
       </header>
 ${intro.map(text => `      <p>${html(text)}</p>`).join('\n')}
@@ -147,7 +148,7 @@ ${items.map(([label, url, summary]) =>
         <video playsinline controls crossorigin="anonymous" aria-label="Rick Astley — Never Gonna Give You Up"></video>
         <pre aria-hidden="true" hidden></pre>
       </div>
-      <p class="offline" hidden>Video unavailable. <a rel="nofollow noreferrer">Open the MP4</a>.</p>
+      <p class="offline" hidden>Video unavailable. <a href="${video}" rel="nofollow noreferrer">Open the MP4</a>.</p>
       <output aria-live="polite"></output>
       <div class="commands"></div>
       <form class="prompt">

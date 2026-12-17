@@ -132,7 +132,6 @@ if (player.showModal) {
   video.addEventListener('error', () => {
     renderMode(false);
     screen.hidden = true;
-    offline.querySelector('a').href = trigger.href;
     offline.hidden = false;
     suggest();
   });
