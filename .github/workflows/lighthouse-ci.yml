@@ -1,14 +1,15 @@
-name: 'LighthouseCI'
+name: Lighthouse CI
 on: [push]
+
+permissions:
+  contents: read
+
 jobs:
   lighthouseci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '12'
-      - run: npm install && npm install -g @lhci/cli@0.7.x
-      - run: lhci autorun
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+          node-version-file: package.json
+      - run: npx --yes @lhci/cli@0.17.0 autorun
