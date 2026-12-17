@@ -7,7 +7,7 @@ const handle = '@FabienGreard';
 const x = `https://x.com/${handle.slice(1)}`;
 
 const intro = [
-  'I’m a software engineer and founder. These days I’m building Foule and writing code with Codex and Claude.',
+  'I’m a software engineer and founder. I write code with Codex and Claude.',
   'I’ve worked at Omi, Cajoo (later Flink), SeLoger and Orange. I also co-founded Roooffer and mentored web developers at OpenClassrooms.',
   'I think AI is the only way we have left to get our time back and focus on what matters most. For me, that’s human connection.',
 ];
@@ -15,24 +15,17 @@ const intro = [
 const projects = [
   ['Foule', 'https://foule.me/en', 'A bio page for sales and bookings'],
   ['TouchGrassBar', 'https://touchgrassbar.com/', 'Codex and Claude limits on macOS'],
-  ['Samedi', 'https://getsamedi.com/', 'Matches receipts to bank payments'],
-  ['Baton', 'https://github.com/FabienGreard/baton', 'Tools for coordinating Codex agents'],
-  ['SyncFit AI', 'https://apps.apple.com/app/syncfit-ai/id6751171805', 'Workout log and AI coach for iOS'],
 ];
 
 const github = 'https://github.com/FabienGreard/';
 const otherProjects = [
-  ['X Hero Siege', github + 'x-hero-siege', 'A co-op action RPG in the browser'],
-  ['markdown-it-rn', github + 'markdown-it-rn', 'Markdown rendering for React Native'],
-  ['Game of Life', 'https://game-of-life-rouge.vercel.app/', 'Conway’s Game of Life on a 30×30 grid'],
-  ['Kirby', github + 'kirby-boilerplate', 'A React starter with tests and CI'],
-  ['Taleur', github + 'taleur', 'A meeting scheduler'],
-  ['RequestWatcher', github + 'RequestWatcher', 'Time and memory use for serverless functions'],
-  ['Aix Talks', github + 'pwa-aixtalks', 'A step-by-step PWA demo for a talk'],
+  ['Samedi', 'https://getsamedi.com/', 'Matches receipts to bank payments'],
+  ['Baton', 'https://github.com/FabienGreard/baton', 'Tools for coordinating Codex agents'],
+  ['SyncFit AI', 'https://apps.apple.com/app/syncfit-ai/id6751171805', 'Workout log and AI coach for iOS'],
   ['fakeStoreJs', github + 'fakeStoreJs', 'Mock data stores for JavaScript'],
   ['cnys', github + 'cnys', 'Sync files over SSH as they change'],
   ['RWC', github + 'RWC', 'A JavaScript compiler built with Babel'],
-  ['DetectCocaPy', github + 'DetectCocaPy', 'A Raspberry Pi robot with computer vision'],
+  ['markdown-it-rn', github + 'markdown-it-rn', 'Markdown rendering for React Native'],
 ];
 
 const skills = [
@@ -43,7 +36,7 @@ const skills = [
 ].map(([name, summary]) => [name, `/skills/${name}/SKILL.md`, summary]);
 
 const sections = [
-  ['Things I build', projects],
+  ['Things I’m currently building', projects],
   ['Agent skills I use most', skills],
   ['Other things I’ve built', otherProjects],
 ];
