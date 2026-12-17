@@ -25,10 +25,10 @@ export const work = {
   roles: ['Hands-on CTO', 'Product engineer', 'Full-stack developer', 'AI engineer'],
   services: [
     'I work with founders as a hands-on CTO or product engineer. To me, product taste is knowing when to cut a feature and when to spend a day on one interaction.',
-    'I build full-stack products, AI agents and workflows. One example is matching receipts to bank transactions and flagging the ones that need a human check.',
+    'I build full-stack products, AI agents and automated workflows.',
   ],
   expertise: ['Product engineering', 'Product taste', 'UX design', 'Full-stack development', 'AI agents', 'Workflow automation', 'Retrieval-augmented generation', 'Agent evaluation', 'Engineering leadership'],
-  technologies: ['TypeScript', 'React', 'Node.js', 'Convex'],
+  preferredStack: 'TypeScript',
   rate: { amount: 1000, currency: 'USD', unit: 'day' },
   location: 'France',
   timeZone: 'Europe/Paris',

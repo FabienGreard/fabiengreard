@@ -40,7 +40,7 @@ const profile = {
     sameAs: [x, contact.linkedin],
     email: contact.email,
     knowsLanguage: work.languages,
-    knowsAbout: [...work.expertise, ...work.technologies],
+    knowsAbout: [...work.expertise, work.preferredStack],
     makesOffer: {
       '@type': 'Offer',
       url: home + '#work-with-me',
@@ -104,7 +104,7 @@ ${services.map(text => `        <p>${html(text)}</p>`).join('\n')}
         <dl>
           <dt>Rate</dt><dd>${dayRate}</dd>
           <dt>Based in</dt><dd>${work.location} · ${work.languages.join(' / ')}</dd>
-          <dt>Stack</dt><dd>${work.technologies.join(', ')}</dd>
+          <dt>Preferred stack</dt><dd>${work.preferredStack}</dd>
           <dt>Contact</dt><dd><a href="mailto:${contact.email}">${contact.email}</a> <span class="separator">·</span> <a href="${contact.linkedin}" rel="me">LinkedIn</a> <span class="separator">·</span> <a href="${x}" rel="me">${handle} on X</a></dd>
           <dt>GET</dt><dd><a href="/work-with-me.json">/work-with-me.json</a></dd>
           <dt>MCP</dt><dd><code>${work.mcp.url}</code></dd>
@@ -132,7 +132,7 @@ const markdown = [
   ...intro.slice(1),
   '## Work with me',
   ...services,
-  `${dayRate}. Based in ${work.location}. Languages include ${work.languages.join(' and ')}. I use ${work.technologies.join(', ')}.`,
+  `${dayRate}. Based in ${work.location}. Languages include ${work.languages.join(' and ')}. My preferred stack is ${work.preferredStack}.`,
   work.inquiry,
   [
     `- [Email ${contact.email}](mailto:${contact.email})`,

@@ -114,7 +114,7 @@ code {
   user-select: all;
 }
 
-@media (max-width: 34rem) {
+@media (max-width: 42rem) {
   dl {
     column-gap: 1ch;
   }
@@ -129,7 +129,7 @@ code {
   }
 }
 
-@media (max-width: 23rem) {
+@media (max-width: 29rem) {
   dl {
     grid-template-columns: 1fr;
     row-gap: 0;
