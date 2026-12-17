@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light dark;
+  font: 0.9375rem/1.65 ui-monospace, Menlo, Consolas, monospace;
+  background: #fff;
+  color: #242424;
+  --link: #163eb1;
+  --comment: #6a6a6a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    background: #161616;
+    color: #e6e6e6;
+    --link: #9dbcff;
+    --comment: #aaa;
+  }
+}
+
+body {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: clamp(2rem, 7vw, 6rem) 1.25rem 3rem;
+}
+
+h1, h2 {
+  font-size: 1em;
+  margin: 0 0 0.75em;
+}
+
+h2, footer {
+  margin-top: 2em;
+}
+
+h1 span, h2 span {
+  color: var(--comment);
+  font-weight: normal;
+}
+
+p {
+  margin: 0.75em 0;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 2ch;
+  list-style-type: "- ";
+}
+
+li {
+  padding: 0.15em 0;
+}
+
+li a {
+  display: inline-block;
+  min-width: 15ch;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 3ch;
+}
+
+@media (max-width: 43rem) {
+  h2, footer {
+    margin-top: 1.5em;
+  }
+
+  li {
+    margin-bottom: 0.45em;
+  }
+
+  li a {
+    min-width: 0;
+  }
+
+  li span {
+    display: block;
+  }
+}
