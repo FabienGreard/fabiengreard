@@ -16,5 +16,3 @@ Identify the premise that most needs checking. For example, before explaining a 
 - What independent result would make the answer convincing? What would change the conclusion?
 
 Return a copyable prompt that incorporates the strongest of these ideas. Make each addition earn its place by improving the original deliverable. When a source might be unavailable, give a way to disclose the gap. Leave the rewritten task for the user to run.
-
-Inspired by [Felix Rieseberg’s essay on ambition and models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/).

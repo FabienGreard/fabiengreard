@@ -41,6 +41,7 @@ p {
 }
 
 a {
+  display: inline-block;
   color: var(--link);
   text-underline-offset: 0.18em;
 }
@@ -65,8 +66,7 @@ li {
 }
 
 li a {
-  display: inline-block;
-  min-width: 15ch;
+  min-width: 16ch;
 }
 
 footer {

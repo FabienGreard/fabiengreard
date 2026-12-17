@@ -15,5 +15,3 @@ Make that case pass. Repeat for the other acceptance criteria. Run focused tests
 Review the full diff against the original request. Check a realistic failure case and run the relevant suite. For any behavior you couldn't verify, say what remains uncertain and why.
 
 Summarize what changed and the evidence that it works. Keep unrelated edits intact. Commit or publish only as requested.
-
-Inspired by [Matt Pocock’s skills](https://github.com/mattpocock/skills).

@@ -7,7 +7,8 @@ const handle = '@FabienGreard';
 const x = `https://x.com/${handle.slice(1)}`;
 
 const intro = [
-  'I’m a software engineer. These days I’m building Foule and writing code with Codex and Claude.',
+  'I’m a software engineer and founder. These days I’m building Foule and writing code with Codex and Claude.',
+  'I’ve worked at Omi, Cajoo (later Flink), SeLoger and Orange. I also co-founded Roooffer and mentored web developers at OpenClassrooms.',
   'I think AI is the only way we have left to get our time back and focus on what matters most. For me, that’s human connection.',
 ];
 
@@ -17,6 +18,23 @@ const projects = [
   ['Samedi', 'https://getsamedi.com/', 'Matches receipts to bank payments'],
   ['Baton', 'https://github.com/FabienGreard/baton', 'Tools for coordinating Codex agents'],
   ['SyncFit AI', 'https://apps.apple.com/app/syncfit-ai/id6751171805', 'Workout log and AI coach for iOS'],
+];
+
+const github = 'https://github.com/FabienGreard/';
+const otherProjects = [
+  ['X Hero Siege', github + 'x-hero-siege', 'A co-op action RPG in the browser'],
+  ['AstroChart', 'https://astrochart-red.vercel.app/', 'A birth chart calculator'],
+  ['markdown-it-rn', github + 'markdown-it-rn', 'Markdown rendering for React Native'],
+  ['Game of Life', 'https://game-of-life-rouge.vercel.app/', 'Conway’s Game of Life on a 30×30 grid'],
+  ['Kirby', github + 'kirby-boilerplate', 'A React starter with tests and CI'],
+  ['Taleur', github + 'taleur', 'A meeting scheduler'],
+  ['RequestWatcher', github + 'RequestWatcher', 'Time and memory use for serverless functions'],
+  ['Aix Talks', github + 'pwa-aixtalks', 'A step-by-step PWA demo for a talk'],
+  ['fakeStoreJs', github + 'fakeStoreJs', 'Mock data stores for JavaScript'],
+  ['cnys', github + 'cnys', 'Sync files over SSH as they change'],
+  ['RWC', github + 'RWC', 'A JavaScript compiler built with Babel'],
+  ['DetectCocaPy', github + 'DetectCocaPy', 'A Raspberry Pi robot with computer vision'],
+  ['Esports Moments', github + 'esports-moments', 'A collection of esports highlights'],
 ];
 
 const skills = [
@@ -29,6 +47,7 @@ const skills = [
 const sections = [
   ['Things I build', projects],
   ['Agent skills I use most', skills],
+  ['Other things I’ve built', otherProjects],
 ];
 
 const profile = {
@@ -45,7 +64,7 @@ const profile = {
     sameAs: [x],
     description: intro.join(' '),
   },
-  mentions: projects.map(([name, url, description]) => ({
+  mentions: [...projects, ...otherProjects].map(([name, url, description]) => ({
     '@type': 'CreativeWork',
     name, url, description,
     creator: { '@id': home + '#me' },
@@ -74,6 +93,7 @@ const page = `<!doctype html>
     <main>
       <h1><span aria-hidden="true"># </span>${html(name)}</h1>
 ${intro.map(text => `      <p>${html(text)}</p>`).join('\n')}
+      <a href="${x}" rel="me">${handle} on X</a>
 ${sections.map(([title, items]) => `
       <h2><span aria-hidden="true">## </span>${html(title)}</h2>
       <ul>
@@ -83,8 +103,8 @@ ${items.map(([label, url, summary]) =>
       </ul>`).join('\n')}
     </main>
     <footer>
-      <a href="${x}" rel="me">${handle} on X</a>
       <a href="/llms.txt">llms.txt</a>
+      <a href="/.well-known/agent-skills/index.json">skills index</a>
     </footer>
   </body>
 </html>
@@ -93,7 +113,7 @@ ${items.map(([label, url, summary]) =>
 const markdown = [
   `# ${name}`,
   `> ${intro[0]}`,
-  intro[1],
+  ...intro.slice(1),
   `[Website](${home}) · [${handle} on X](${x})`,
   ...sections.flatMap(([title, items]) => [
     `## ${title}`,
