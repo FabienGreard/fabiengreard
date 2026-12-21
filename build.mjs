@@ -6,7 +6,7 @@ import { home, name, handle, x, work, projects, otherProjects } from './work-pro
 const { rate, contact, services, previousCompanies } = work;
 const companyList = new Intl.ListFormat('en-GB');
 const dayRate = 'US$' + rate.amount.toLocaleString('en-US') + ' per ' + rate.unit;
-const title = name + ' | Product Engineer & Hands-on CTO';
+const title = name + ' | AI Engineer | Product Engineer & Hands-on CTO';
 const card = home + 'og.png';
 const video = 'https://litev4.github.io/rickroll/rickroll.mp4';
 const cardAlt = name + ' — Product engineer & hands-on CTO, with a wizard beside his name';
