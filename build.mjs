@@ -202,9 +202,7 @@ const index = {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[home, ...index.skills.map(skill => new URL(skill.url, home))].map(
-  url => `  <url><loc>${url}</loc></url>`
-).join('\n')}
+  <url><loc>${home}</loc></url>
 </urlset>
 `;
 

@@ -6,6 +6,26 @@ import { work } from './work-profile.mjs';
 
 const read = file => readFileSync('dist/' + file, 'utf8');
 
+test('skills stay discoverable by agents but out of search results', () => {
+  const catalog = '/.well-known/agent-skills/index.json';
+  const { skills } = JSON.parse(read(catalog.slice(1)));
+  const sitemap = read('sitemap.xml');
+  assert.ok(sitemap.includes(`<loc>${work.website}</loc>`));
+  assert.doesNotMatch(sitemap, /\/skills\/|\/agent-skills\//);
+  assert.ok(skills.length > 0);
+  for (const { url } of skills) {
+    assert.match(url, /^\/skills\/[^/]+\/SKILL\.md$/);
+    assert.ok(read('index.html').includes(`href="${url}"`));
+    assert.ok(read(url.slice(1)).length > 0);
+  }
+  const { headers } = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  for (const path of ['/skills/:name/SKILL.md', catalog]) {
+    const rule = headers.find(({ source }) => source === path);
+    assert.ok(rule?.headers.some(({ key, value }) =>
+      key.toLowerCase() === 'x-robots-tag' && value === 'noindex'), path);
+  }
+});
+
 test('social cards use the full-size PNG and the surprise loads only on demand', () => {
   const page = read('index.html');
   const png = readFileSync('dist/og.png');
