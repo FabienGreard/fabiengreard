@@ -1,0 +1,116 @@
+body {
+  max-width: 84ch;
+  --paper: light-dark(#fff, #161616);
+  --rule: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+nav {
+  color: var(--comment);
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+h2::before {
+  content: "## ";
+  color: var(--comment);
+  font-weight: normal;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65em 1ch 0.65em 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+th, td:first-child {
+  font-weight: bold;
+}
+
+code {
+  color: var(--link);
+}
+
+figure {
+  margin: 0;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  min-width: 45rem;
+  height: auto;
+}
+
+details {
+  border-top: 1px solid var(--rule);
+}
+
+summary {
+  color: var(--link);
+  cursor: pointer;
+  padding-block: 0.75em;
+}
+
+details p {
+  margin: 0 0 1.25em;
+}
+
+nav span {
+  white-space: nowrap;
+}
+
+svg text {
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+}
+
+@media (max-width: 38rem) {
+  table {
+    font-size: 0.87rem;
+    overflow-wrap: anywhere;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: 6ch 1fr;
+    column-gap: 1ch;
+    border-bottom: 1px solid var(--rule);
+    padding-block: 0.65em;
+  }
+
+  th, td {
+    border: 0;
+    padding: 0;
+  }
+
+  :is(th, td):first-child {
+    grid-row: span 2;
+    color: var(--link);
+  }
+
+  table:first-of-type tr {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  table:first-of-type :is(th, td):first-child {
+    grid-area: 1 / 1 / 2 / -1;
+    margin-bottom: 0.25em;
+  }
+}
