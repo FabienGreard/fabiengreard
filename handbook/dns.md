@@ -17,7 +17,7 @@ The Domain Name System (DNS) is a distributed, hierarchical database. How does a
 - **TTL (Time to Live)** sets how long a resolver can normally reuse a record, in seconds.
 - A **referral** tells the resolver which name servers to ask next.
 - **Caching** lets a resolver reuse answers and referrals until they expire.
-- Your **ISP (Internet Service Provider)** often runs your default recursive resolver.
+- Your **ISP (Internet Service Provider)** often runs your default recursive resolver. You can also use public recursive resolvers such as Cloudflare (`1.1.1.1`), Google (`8.8.8.8`) or Quad9 (`9.9.9.9`).
 
 ## Common DNS records
 
