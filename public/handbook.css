@@ -40,7 +40,7 @@ th, td:first-child {
 }
 
 code {
-  color: var(--link);
+  color: inherit;
 }
 
 figure {
@@ -61,7 +61,7 @@ details {
 }
 
 summary {
-  color: var(--link);
+  color: inherit;
   cursor: pointer;
   padding-block: 0.75em;
 }
@@ -102,7 +102,6 @@ svg text {
 
   :is(th, td):first-child {
     grid-row: span 2;
-    color: var(--link);
   }
 
   table:first-of-type tr {
