@@ -83,3 +83,16 @@ test('the only MCP tool is read-only and matches the resource', async () => {
   const { contents } = await rpc('resources/read', { uri: work.profile });
   assert.deepEqual(JSON.parse(contents[0].text), work);
 });
+
+test('DNS is discoverable and its diagram works without client scripts', () => {
+  const path = '/handbook/dns/';
+  assert.ok(read('index.html').includes(`href="${path}"`));
+  assert.ok(read('llms.txt').includes(`[DNS](${path})`));
+  assert.ok(read('sitemap.xml').includes(`<loc>${new URL(path, work.website)}</loc>`));
+  const page = read('handbook/dns/index.html');
+  assert.match(page, /<h1>DNS<\/h1>/);
+  assert.match(page, /<svg[\s\S]*Final answer cached[\s\S]*Cold lookup[\s\S]*<\/svg>/);
+  assert.doesNotMatch(page, /<script|@import|sequenceDiagram/);
+  assert.equal(page.match(/<details>/g)?.length, 4);
+  assert.equal(page.match(/<table>/g)?.length, 2);
+});

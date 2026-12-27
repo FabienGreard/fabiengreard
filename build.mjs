@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
+import { lessons, buildHandbook } from './handbook.mjs';
 import { home, name, handle, x, work, projects, otherProjects } from './work-profile.mjs';
 
 const { rate, contact, services, previousCompanies } = work;
@@ -27,6 +28,7 @@ const skills = [
 const sections = [
   ['Things I’m currently building', projects],
   ['Agent skills I use most', skills],
+  ['Engineering handbook', lessons.map(({ title, path, summary }) => [title, path, summary])],
   ['Other things I’ve built', otherProjects],
 ];
 
@@ -203,6 +205,7 @@ const index = {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${home}</loc></url>
+${lessons.map(({ path }) => `  <url><loc>${new URL(path, home)}</loc></url>`).join('\n')}
 </urlset>
 `;
 
@@ -210,6 +213,7 @@ rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
 cpSync('public/favicon/favicon.ico', 'dist/favicon.ico');
 writeFileSync('dist/index.html', page);
+buildHandbook();
 writeFileSync('dist/work-with-me.json', JSON.stringify(work, null, 2) + '\n');
 writeFileSync('dist/sitemap.xml', sitemap);
 writeFileSync('dist/llms.txt', markdown + '\n');
