@@ -93,6 +93,14 @@ test('DNS is discoverable and its diagram works without client scripts', () => {
   assert.match(page, /<h1>DNS<\/h1>/);
   assert.match(page, /<svg[\s\S]*Final answer cached[\s\S]*Cold lookup[\s\S]*<\/svg>/);
   assert.doesNotMatch(page, /<script|@import|sequenceDiagram/);
-  assert.equal(page.match(/<details>/g)?.length, 4);
+  assert.equal(page.match(/<details>/g)?.length, 8);
+  for (const question of [
+    'If my hosting provider changes its IP, do I need to update my CNAME?',
+    'Does DNSSEC encrypt my DNS queries?',
+    'Why minimize the query name?',
+    'How does a resolver find the IP of a name server?',
+  ]) {
+    assert.ok(page.includes(`<summary>${question}</summary>`), question);
+  }
   assert.equal(page.match(/<table>/g)?.length, 2);
 });
